@@ -80,16 +80,36 @@ function App() {
     // EDIT PILOT
     // ==========================================
 
-    const handleEdit = (pilot) => {
+    const handleEdit = async (pilot) => {
+    try {
+        const pilotId = pilot._id || pilot.id;
 
-        setEditingPilot(pilot);
+        const response = await fetch(
+            `${API_URL}/${pilotId}`
+        );
 
-        // Scroll to top where form is located
+        if (!response.ok) {
+            throw new Error("Failed to fetch pilot details");
+        }
+
+        const completePilot = await response.json();
+
+        setEditingPilot(completePilot);
+
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
-    };
+
+    } catch (error) {
+        console.error(
+            "Error loading pilot details:",
+            error
+        );
+
+        alert("Unable to load pilot details.");
+    }
+};
 
 
     // ==========================================

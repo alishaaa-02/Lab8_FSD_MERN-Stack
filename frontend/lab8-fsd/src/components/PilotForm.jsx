@@ -51,66 +51,66 @@ function PilotForm({
     // =========================================================
 
     useEffect(() => {
+    if (!editingPilot) {
+        return;
+    }
 
-        if (editingPilot) {
+    setFormData({
+        name: editingPilot.name || "",
+        email: editingPilot.email || "",
+        phone: editingPilot.phone || "",
 
-            setFormData({
-                name: editingPilot.name || "",
-                email: editingPilot.email || "",
-                phone: editingPilot.phone || "",
+        dob: editingPilot.dob
+            ? new Date(editingPilot.dob).toISOString().split("T")[0]
+            : "",
 
-                dob: editingPilot.dob
-                    ? editingPilot.dob.substring(0, 10)
-                    : "",
+        gender: editingPilot.gender || "",
 
-                gender: editingPilot.gender || "",
+        program: editingPilot.program || "",
+        trainingMode: editingPilot.trainingMode || "",
 
-                program: editingPilot.program || "",
-                trainingMode: editingPilot.trainingMode || "",
+        flightHours:
+            editingPilot.flightHours ?? "",
 
-                flightHours:
-                    editingPilot.flightHours ?? "",
+        progress:
+            editingPilot.progress ?? "",
 
-                progress:
-                    editingPilot.progress ?? "",
+        preferredAircraft:
+            editingPilot.preferredAircraft || "",
 
-                preferredAircraft:
-                    editingPilot.preferredAircraft || "",
+        instructor:
+            editingPilot.instructor || "",
 
-                instructor:
-                    editingPilot.instructor || "",
+        startDate: editingPilot.startDate
+            ? new Date(editingPilot.startDate).toISOString().split("T")[0]
+            : "",
 
-                startDate: editingPilot.startDate
-                    ? editingPilot.startDate.substring(0, 10)
-                    : "",
+        preferredTime:
+            editingPilot.preferredTime || "",
 
-                preferredTime:
-                    editingPilot.preferredTime || "",
+        medicalCertificate:
+            editingPilot.medicalCertificate ?? false,
 
-                medicalCertificate:
-                    editingPilot.medicalCertificate || false,
+        languages:
+            Array.isArray(editingPilot.languages)
+                ? editingPilot.languages
+                : [],
 
-                languages:
-                    editingPilot.languages || [],
+        emergencyContact:
+            editingPilot.emergencyContact || "",
 
-                emergencyContact:
-                    editingPilot.emergencyContact || "",
+        emergencyPhone:
+            editingPilot.emergencyPhone || "",
 
-                emergencyPhone:
-                    editingPilot.emergencyPhone || "",
+        address:
+            editingPilot.address || "",
 
-                address:
-                    editingPilot.address || "",
+        trainingStatus:
+            editingPilot.trainingStatus || "Not Started"
+    });
 
-                trainingStatus:
-                    editingPilot.trainingStatus ||
-                    "Not Started"
-            });
-
-            setErrors({});
-        }
-
-    }, [editingPilot]);
+    setErrors({});
+}, [editingPilot]);
 
 
     // =========================================================
